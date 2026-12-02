@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f5f2">
+  <meta name="description" content="求职研发工作台：基于真实证据的 ERP 项目管理、JD 对比、简历话术与面试训练。">
+  <title>求职研发工作台 · ERP Evidence Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172522'/%3E%3Cpath d='M16 16h20a10 10 0 0 1 0 20H24v12H16V16Zm8 8v4h11a2 2 0 0 0 0-4H24Z' fill='%23d8ef72'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workspace.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#dashboard" aria-label="求职研发工作台首页">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-copy"><strong>Evidence Hub</strong><small>求职研发工作台</small></span>
+      </a>
+      <div class="workspace-switch">
+        <span class="workspace-avatar">ERP</span>
+        <span><strong>家居 ERP</strong><small>3578190277jqx/erp</small></span>
+        <span class="branch-pill">dev</span>
+      </div>
+      <div class="nav-label">工作空间</div>
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-item active" data-view="dashboard"><span data-icon="grid"></span><span>总览</span></button>
+        <button class="nav-item" data-view="jobs"><span data-icon="briefcase"></span><span>岗位库</span><span class="nav-count" id="jobCount">0</span></button>
+        <button class="nav-item" data-view="jd"><span data-icon="compare"></span><span>JD 对比</span></button>
+        <button class="nav-item" data-view="erp"><span data-icon="box"></span><span>ERP 项目</span></button>
+        <button class="nav-item" data-view="evidence"><span data-icon="folder"></span><span>证据中心</span><span class="nav-count" id="evidenceCount">0</span></button>
+        <button class="nav-item" data-view="github"><span data-icon="git"></span><span>GitHub 跟踪</span></button>
+        <button class="nav-item" data-view="skills"><span data-icon="layers"></span><span>技术能力</span></button>
+        <button class="nav-item" data-view="resume"><span data-icon="file"></span><span>简历话术</span></button>
+        <button class="nav-item" data-view="interview"><span data-icon="mic"></span><span>面试训练</span></button>
+        <button class="nav-item" data-view="mistakes"><span data-icon="book"></span><span>错题复盘</span></button>
+        <button class="nav-item" data-view="growth"><span data-icon="route"></span><span>成长规划</span></button>
+        <button class="nav-item" data-view="data"><span data-icon="database"></span><span>数据管理</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="fact-card">
+        <div class="fact-card-head"><span data-icon="shield"></span><strong>事实核验已开启</strong></div>
+        <p>开发分支 ≠ main 已上线。所有简历表述都保留证据与风险提示。</p>
+        <button class="text-link" data-action="go" data-view="github">查看仓库状态 <span data-icon="arrow"></span></button>
+      </div>
+      <div class="storage-card"><span class="status-dot"></span><span>本机浏览器存储</span><small>未云端同步</small></div>
+    </aside>
+
+    <main class="main-content" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">E</span><strong>Evidence Hub</strong></div>
+        <label class="global-search">
+          <span data-icon="search"></span>
+          <input id="globalSearch" type="search" placeholder="搜索岗位、证据、技术或面试题…" autocomplete="off" aria-label="全局搜索">
+          <kbd>⌘ K</kbd>
+          <div class="search-results" id="searchResults" hidden></div>
+        </label>
+        <div class="top-actions">
+          <div class="direction-switch" role="group" aria-label="求职方向">
+            <button class="active" data-action="set-direction" data-direction="fullstack">中文全栈</button>
+            <button data-action="set-direction" data-direction="ai">AI 应用</button>
+          </div>
+          <button class="icon-button" id="themeToggle" title="切换深浅主题" aria-label="切换深浅主题"><span data-icon="moon"></span></button>
+          <div class="save-state" id="saveState"><span class="status-dot"></span><span>已保存到本机</span></div>
+          <button class="button button-dark" id="manualSave"><span data-icon="save"></span>保存</button>
+        </div>
+      </header>
+      <div id="viewRoot" class="view-root"></div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
